@@ -1,4 +1,6 @@
+import { isCurrentPage } from '../../data/currentPage';
 import React from 'react';
+import { navPath } from '../../data/publicPages';
 import { 
   GraduationCap, 
   Video, 
@@ -7,26 +9,23 @@ import {
   Newspaper, 
   Code2, 
   ArrowRight,
-  Sparkles,
-  ExternalLink
+  Sparkles
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../../config/siteConfig';
 
 interface LearnMegaMenuProps {
   onItemClick: () => void;
-  onOpenDemo: (subject?: string) => void;
 }
 
-export const LearnMegaMenu: React.FC<LearnMegaMenuProps> = ({ onItemClick, onOpenDemo }) => {
+export const LearnMegaMenu: React.FC<LearnMegaMenuProps> = ({ onItemClick }) => {
   const column1 = [
     {
       title: 'SoftStreak University',
-      description: 'Bite-sized video tutorials to help get started and master SoftStreak.',
+      description: 'Self-paced guides for getting started with SoftStreak.',
       icon: GraduationCap,
     },
     {
       title: 'Live Classes',
-      description: 'Master SoftStreak with live, expert-led classes.',
+      description: 'Enquire about a guided session for your team.',
       icon: Video,
     },
     {
@@ -50,13 +49,13 @@ export const LearnMegaMenu: React.FC<LearnMegaMenuProps> = ({ onItemClick, onOpe
     },
     {
       title: 'API Documentation',
-      description: 'Learn how the API works to build integrations and connect your tools.',
+      description: 'Review API availability and integration requirements.',
       icon: Code2,
     },
   ];
 
   return (
-    <div className="w-[920px] bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_20px_50px_rgba(23,25,35,0.12)] overflow-hidden p-6 animate-in fade-in zoom-in-95 duration-150">
+    <div className="w-[920px] bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_20px_50px_rgba(23,25,35,0.12)] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto p-6 animate-in fade-in zoom-in-95 duration-150">
       <div className="grid grid-cols-12 gap-7">
         
         {/* Left 2 Columns (8 cols) */}
@@ -73,12 +72,9 @@ export const LearnMegaMenu: React.FC<LearnMegaMenuProps> = ({ onItemClick, onOpe
                 return (
                   <a
                     key={item.title}
-                    href="#why-us"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onItemClick();
-                      onOpenDemo(`Learn: ${item.title}`);
-                    }}
+                    href={navPath('Learn', item.title)}
+                    aria-current={isCurrentPage(navPath('Learn', item.title)) ? 'page' : undefined}
+                    onClick={onItemClick}
                     className={`flex items-start gap-3 p-3 rounded-xl transition-all duration-150 group ${
                       item.highlight ? 'bg-red-50/50 hover:bg-red-50 border border-red-100' : 'hover:bg-slate-50'
                     }`}
@@ -111,12 +107,9 @@ export const LearnMegaMenu: React.FC<LearnMegaMenuProps> = ({ onItemClick, onOpe
                 return (
                   <a
                     key={item.title}
-                    href="#why-us"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onItemClick();
-                      onOpenDemo(`Docs: ${item.title}`);
-                    }}
+                    href={navPath('Learn', item.title)}
+                    aria-current={isCurrentPage(navPath('Learn', item.title)) ? 'page' : undefined}
+                    onClick={onItemClick}
                     className="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 transition-all duration-150 group"
                   >
                     <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#171923] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#E52430] group-hover:text-white transition-colors duration-150">
@@ -159,12 +152,9 @@ export const LearnMegaMenu: React.FC<LearnMegaMenuProps> = ({ onItemClick, onOpe
               Step-by-step framework to organize your sales pipeline and automate team follow-ups.
             </p>
             <a
-              href="#products"
-              onClick={(e) => {
-                e.preventDefault();
-                onItemClick();
-                onOpenDemo('Playbook Guide');
-              }}
+              href="/learn/smb-crm-playbook"
+              aria-current={isCurrentPage('/learn/smb-crm-playbook') ? 'page' : undefined}
+              onClick={onItemClick}
               className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#E52430] hover:underline"
             >
               <span>Read Guide</span>
@@ -176,25 +166,24 @@ export const LearnMegaMenu: React.FC<LearnMegaMenuProps> = ({ onItemClick, onOpe
           <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#F7F8FA] to-white border border-slate-200 shadow-soft-sm hover:border-red-200 transition-all duration-200 group">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                Live Workshop
+                Workflow Guide
               </span>
-              <span className="text-[11px] text-slate-400 font-medium">Weekly</span>
+              
             </div>
             <h5 className="text-xs font-bold text-[#171923] group-hover:text-[#E52430] transition-colors leading-snug">
               Mastering WhatsApp Automation & Multi-Agent Inbox
             </h5>
             <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">
-              Join our weekly live session demonstrating official WhatsApp Business API setups.
+              Plan routing, ownership, and escalation for a shared WhatsApp inbox.
             </p>
             <a
-              href={buildWhatsAppUrl("Hello SoftStreak, I would like to register for the next live workshop.")}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/learn/whatsapp-automation"
+              aria-current={isCurrentPage('/learn/whatsapp-automation') ? 'page' : undefined}
               onClick={() => onItemClick()}
               className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 hover:underline"
             >
-              <span>Join Next Session</span>
-              <ExternalLink className="w-3 h-3" />
+              <span>Read Guide</span>
+              <ArrowRight className="w-3 h-3" />
             </a>
           </div>
 
@@ -209,16 +198,15 @@ export const LearnMegaMenu: React.FC<LearnMegaMenuProps> = ({ onItemClick, onOpe
           <span className="text-xs font-bold text-[#171923]">Need customized onboarding for your company?</span>
           <span className="text-xs text-slate-500">Our solution engineers will walk your team through live.</span>
         </div>
-        <button
-          onClick={() => {
-            onItemClick();
-            onOpenDemo('Custom Training & Onboarding');
-          }}
+        <a
+          href="/learn/onboarding-session"
+          aria-current={isCurrentPage('/learn/onboarding-session') ? 'page' : undefined}
+          onClick={onItemClick}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E52430] hover:underline"
         >
           <span>Book Free Onboarding Session</span>
           <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        </a>
       </div>
     </div>
   );

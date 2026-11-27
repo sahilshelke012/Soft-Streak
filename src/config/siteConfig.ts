@@ -3,13 +3,10 @@ import type { SiteConfig } from '../types';
 /**
  * Site Configuration & Business Details
  * Official SoftStreak Brand Identity:
- * Tagline: "Essential Software for Every Business"
- * Offered under Tavreville
  */
 export const siteConfig: SiteConfig = {
   brandName: "SoftStreak",
   parentCompany: "Tavreville",
-  tagline: "Essential Software for Every Business",
   subTagline: "The one-stop shop for ready-to-use business software and automation solutions, engineered for SMB founders, managers, and growing teams under Tavreville.",
   
   contact: {
@@ -29,7 +26,7 @@ export const siteConfig: SiteConfig = {
   },
 
   meta: {
-    defaultTitle: "SoftStreak | Essential Software for Every Business",
+    defaultTitle: "SoftStreak | Software Street",
     defaultDescription: "SoftStreak under Tavreville offers ready-to-use HR, CRM, WhatsApp, AI Automation, Hospital, and Travel management software built for small and medium businesses.",
     siteUrlPlaceholder: "https://softstreak.com",
   }
@@ -38,8 +35,8 @@ export const siteConfig: SiteConfig = {
 /**
  * Helper to build an official WhatsApp enquiry URL with a pre-formatted message
  */
-export const buildWhatsAppUrl = (customMessage?: string): string => {
-  const number = siteConfig.contact.whatsappNumberPlaceholder.replace(/[^0-9]/g, '');
+export const buildWhatsAppUrl = (customMessage?: string, phoneNumber = siteConfig.contact.whatsappNumberPlaceholder): string => {
+  const number = phoneNumber.replace(/[^0-9]/g, '');
   const message = customMessage || "Hello SoftStreak team, I would like to enquire about your ready-to-use business software solutions.";
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 };

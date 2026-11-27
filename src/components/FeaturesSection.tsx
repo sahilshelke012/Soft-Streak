@@ -1,3 +1,4 @@
+import businessIllustration from '../assets/business-growth.jpg';
 import React, { useState } from 'react';
 import { 
   Kanban, 
@@ -110,55 +111,66 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ onOpenDemo }) 
   ];
 
   return (
-    <section id="features" className="py-20 relative bg-[#F7F7F8] border-b border-[#E5E7EB]">
+    <section id="features" className="py-20 relative border-b border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E7EB] text-[#E52430] text-xs font-bold mb-3 shadow-soft-sm">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Built Directly into Your Workflow</span>
+        {/* Header and business illustration */}
+        <div className="mx-auto mb-12 grid max-w-5xl items-center justify-items-center gap-7 md:grid-cols-[minmax(0,1fr)_14rem] lg:gap-14">
+          <div className="max-w-3xl text-center md:text-left">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E7EB] text-[#E52430] text-xs font-bold mb-3 shadow-soft-sm">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Built Directly into Your Workflow</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171923] tracking-tight">
+              Features Designed to Turn Leads into{' '}
+              <span className="text-[#E52430]">Closed Revenue</span>
+            </h2>
+
+            <p className="mt-3.5 text-base sm:text-lg text-[#626773]">
+              Explore the powerful tools inside SoftStreak — from Core CRM and email tracking to modern AI integrations.
+            </p>
+
+            {/* Navigation Pill Switcher */}
+            <div className="mt-8 inline-flex items-center p-1.5 bg-white rounded-xl border border-[#E5E7EB] shadow-soft-sm">
+              <button
+                onClick={() => setActiveTab('crm')}
+                className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${activeTab === 'crm'
+                  ? 'bg-[#E52430] text-white shadow-soft-sm'
+                  : 'text-[#626773] hover:text-[#171923]'
+                  }`}
+              >
+                Core CRM (5)
+              </button>
+              <button
+                onClick={() => setActiveTab('email')}
+                className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${activeTab === 'email'
+                  ? 'bg-[#E52430] text-white shadow-soft-sm'
+                  : 'text-[#626773] hover:text-[#171923]'
+                  }`}
+              >
+                Email Tools (5)
+              </button>
+              <button
+                onClick={() => setActiveTab('integrations')}
+                className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${activeTab === 'integrations'
+                  ? 'bg-[#E52430] text-white shadow-soft-sm'
+                  : 'text-[#626773] hover:text-[#171923]'
+                  }`}
+              >
+                Integrations (7)
+              </button>
+            </div>
           </div>
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171923] tracking-tight">
-            Features Designed to Turn Leads into{' '}
-            <span className="text-[#E52430]">Closed Revenue</span>
-          </h2>
-
-          <p className="mt-3.5 text-base sm:text-lg text-[#626773]">
-            Explore the powerful tools inside SoftStreak — from Core CRM and email tracking to modern AI integrations.
-          </p>
-
-          {/* Navigation Pill Switcher */}
-          <div className="mt-8 inline-flex items-center p-1.5 bg-white rounded-xl border border-[#E5E7EB] shadow-soft-sm">
-            <button
-              onClick={() => setActiveTab('crm')}
-              className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${activeTab === 'crm'
-                ? 'bg-[#E52430] text-white shadow-soft-sm'
-                : 'text-[#626773] hover:text-[#171923]'
-                }`}
-            >
-              Core CRM (5)
-            </button>
-            <button
-              onClick={() => setActiveTab('email')}
-              className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${activeTab === 'email'
-                ? 'bg-[#E52430] text-white shadow-soft-sm'
-                : 'text-[#626773] hover:text-[#171923]'
-                }`}
-            >
-              Email Tools (5)
-            </button>
-            <button
-              onClick={() => setActiveTab('integrations')}
-              className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${activeTab === 'integrations'
-                ? 'bg-[#E52430] text-white shadow-soft-sm'
-                : 'text-[#626773] hover:text-[#171923]'
-                }`}
-            >
-              Integrations (7)
-            </button>
-          </div>
+          <img
+            src={businessIllustration}
+            alt=""
+            width="736"
+            height="1307"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/5] w-44 rounded-2xl border border-slate-200 bg-white object-cover object-[50%_55%] shadow-soft sm:w-52 md:w-56"
+          />
         </div>
 
         {/* Content Tab: Core CRM */}

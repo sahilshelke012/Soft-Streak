@@ -20,7 +20,7 @@ export const WhySoftstreak: React.FC = () => {
       badge: 'Immediate Value'
     },
     {
-      title: 'Offered Under Tavreville',
+      title: 'Tavreville Backing',
       description: `Backed by the stability, governance, and technology standards of ${siteConfig.parentCompany}, ensuring dependable operational continuity and reliable updates.`,
       icon: ShieldCheck,
       accent: 'text-[#171923]',
@@ -70,7 +70,7 @@ export const WhySoftstreak: React.FC = () => {
   ];
 
   return (
-    <section id="why-us" className="py-20 relative bg-[#F7F8FA]">
+    <section id="why-us" className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

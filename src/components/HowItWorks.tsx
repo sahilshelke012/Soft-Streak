@@ -1,3 +1,4 @@
+import businessIllustration from '../assets/business-reporting.jpg';
 import React from 'react';
 import { deploymentSteps } from '../data/products';
 import { ArrowRight, CheckCircle } from 'lucide-react';
@@ -8,20 +9,31 @@ interface HowItWorksProps {
 
 export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenDemoModal }) => {
   return (
-    <section className="py-20 relative bg-[#F7F8FA] overflow-hidden">
+    <section className="py-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#E52430]">
-            Streamlined Deployment
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171923] tracking-tight mt-2">
-            How SoftStreak Gets Your Business Live
-          </h2>
-          <p className="mt-3.5 text-base sm:text-lg text-[#252832]">
-            From initial consultation to full team onboarding, our 4-step process ensures a smooth rollout with zero technical friction.
-          </p>
+        {/* Header and business illustration */}
+        <div className="mx-auto mb-14 grid max-w-5xl items-center justify-items-center gap-7 md:grid-cols-[minmax(0,1fr)_14rem] lg:gap-14">
+          <div className="max-w-3xl text-center md:text-left">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#E52430]">
+              Streamlined Deployment
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#171923] tracking-tight mt-2">
+              How SoftStreak Gets Your Business Live
+            </h2>
+            <p className="mt-3.5 text-base sm:text-lg text-[#252832]">
+              From initial consultation to full team onboarding, our 4-step process ensures a smooth rollout with zero technical friction.
+            </p>
+          </div>
+          <img
+            src={businessIllustration}
+            alt=""
+            width="736"
+            height="1104"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/5] w-44 rounded-2xl border border-slate-200 bg-white object-cover object-center shadow-soft sm:w-52 md:w-56"
+          />
         </div>
 
         {/* Steps Grid */}

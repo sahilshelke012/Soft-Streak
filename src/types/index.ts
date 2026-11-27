@@ -14,18 +14,6 @@ export interface ProductItem {
   seoKeywords: string[];
 }
 
-export interface DemoBookingFormData {
-  fullName: string;
-  businessEmail: string;
-  phoneNumber: string;
-  companyName: string;
-  preferredProduct: string;
-  companySize: string;
-  preferredDate?: string;
-  preferredTimeSlot?: string;
-  additionalNotes?: string;
-}
-
 export interface ContactFormData {
   fullName: string;
   email: string;
@@ -37,7 +25,6 @@ export interface ContactFormData {
 export interface SiteConfig {
   brandName: string;
   parentCompany: string;
-  tagline: string;
   subTagline: string;
   contact: {
     phonePlaceholder: string;

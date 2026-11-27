@@ -62,7 +62,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
   ];
 
   return (
-    <section id="pricing" className="py-20 relative bg-white border-b border-[#E5E7EB]">
+    <section id="pricing" className="py-20 relative border-b border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

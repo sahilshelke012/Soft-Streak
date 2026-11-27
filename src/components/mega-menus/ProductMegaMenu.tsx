@@ -1,4 +1,6 @@
+import { isCurrentPage } from '../../data/currentPage';
 import React from 'react';
+import { slugify } from '../../data/publicPages';
 import { 
   Kanban, 
   Sparkles, 
@@ -21,10 +23,9 @@ import {
 
 interface ProductMegaMenuProps {
   onItemClick: () => void;
-  onOpenDemo: (featureName?: string) => void;
 }
 
-export const ProductMegaMenu: React.FC<ProductMegaMenuProps> = ({ onItemClick, onOpenDemo }) => {
+export const ProductMegaMenu: React.FC<ProductMegaMenuProps> = ({ onItemClick }) => {
   const coreCRM = [
     {
       title: 'Pipelines',
@@ -93,7 +94,7 @@ export const ProductMegaMenu: React.FC<ProductMegaMenuProps> = ({ onItemClick, o
   ];
 
   return (
-    <div className="w-[880px] bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_20px_50px_rgba(23,25,35,0.12)] overflow-hidden p-6 animate-in fade-in zoom-in-95 duration-150">
+    <div className="w-[880px] bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_20px_50px_rgba(23,25,35,0.12)] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto p-6 animate-in fade-in zoom-in-95 duration-150">
       <div className="grid grid-cols-12 gap-7">
         
         {/* Column 1: Core CRM */}
@@ -107,12 +108,9 @@ export const ProductMegaMenu: React.FC<ProductMegaMenuProps> = ({ onItemClick, o
               return (
                 <a
                   key={item.title}
-                  href="#products"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onItemClick();
-                    onOpenDemo(item.title);
-                  }}
+                  href={'/product/' + slugify(item.title)}
+                  aria-current={isCurrentPage('/product/' + slugify(item.title)) ? 'page' : undefined}
+                  onClick={onItemClick}
                   className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-all duration-150 group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-red-50 text-[#E52430] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#E52430] group-hover:text-white transition-colors duration-150">
@@ -150,12 +148,9 @@ export const ProductMegaMenu: React.FC<ProductMegaMenuProps> = ({ onItemClick, o
               return (
                 <a
                   key={item.title}
-                  href="#products"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onItemClick();
-                    onOpenDemo(item.title);
-                  }}
+                  href={'/product/' + slugify(item.title)}
+                  aria-current={isCurrentPage('/product/' + slugify(item.title)) ? 'page' : undefined}
+                  onClick={onItemClick}
                   className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-all duration-150 group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#171923] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#E52430] group-hover:text-white transition-colors duration-150">
@@ -186,12 +181,9 @@ export const ProductMegaMenu: React.FC<ProductMegaMenuProps> = ({ onItemClick, o
               return (
                 <a
                   key={item.name}
-                  href="#products"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onItemClick();
-                    onOpenDemo(`Integration: ${item.name}`);
-                  }}
+                  href={'/integrations/' + slugify(item.name)}
+                  aria-current={isCurrentPage('/integrations/' + slugify(item.name)) ? 'page' : undefined}
+                  onClick={onItemClick}
                   className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-[#252832] hover:text-[#E52430] hover:bg-slate-50 transition-colors"
                 >
                   <Icon className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#E52430]" />
@@ -211,7 +203,8 @@ export const ProductMegaMenu: React.FC<ProductMegaMenuProps> = ({ onItemClick, o
           <span className="text-xs text-slate-500">Explore SoftStreak's full suite of CRM tools.</span>
         </div>
         <a
-          href="#products"
+          href="/features"
+          aria-current={isCurrentPage('/features') ? 'page' : undefined}
           onClick={() => onItemClick()}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E52430] hover:underline"
         >

@@ -43,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDemoModal }) => {
   };
 
   return (
-    <footer className="bg-[#171923] text-slate-300 border-t border-slate-800 pt-16 pb-12">
+    <footer className="site-grid-footer text-slate-300 border-t border-slate-800 pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Grid */}
@@ -51,25 +51,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDemoModal }) => {
           
           {/* Column 1: Brand & Parent Company Details (Span 2) */}
           <div className="lg:col-span-2 space-y-4">
-            <a href="#home" className="inline-block p-1 bg-white rounded-xl" title="SoftStreak - Essential Software for Every Business">
+            <a href="#home" className="inline-block p-1" title="SoftStreak">
               <img
-                src="/softstreak-logo.png"
-                alt="SoftStreak - Essential Software for Every Business"
+                src="/softstreak-logo-transparent.png"
+                alt="SoftStreak"
                 className="h-10 w-auto object-contain"
               />
             </a>
 
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
-              SoftStreak is your one-stop shop for ready-to-use business software, CRM, and intelligent automation solutions, 
-              offered under <strong className="text-white">{siteConfig.parentCompany}</strong>. Engineered for SMB owners, founders, and managers.
+              SoftStreak is your one-stop shop for ready-to-use business software, CRM, and intelligent automation solutions. Engineered for SMB owners, founders, and managers.
             </p>
 
             <div className="pt-1 flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-red-500/10 text-[#E52430] border border-red-500/20">
                 A {siteConfig.parentCompany} Venture
-              </span>
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
-                Essential Software for Every Business
               </span>
             </div>
 
@@ -222,7 +218,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDemoModal }) => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
             &copy; {new Date().getFullYear()} SoftStreak (Software Street). All rights reserved. 
-            Offered under <span className="text-white font-bold">{siteConfig.parentCompany}</span>.
           </div>
 
           <div className="flex items-center gap-6">

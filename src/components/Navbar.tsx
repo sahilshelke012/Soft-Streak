@@ -1,3 +1,6 @@
+import { isCurrentPage } from '../data/currentPage';
+import { publicPages } from '../data/publicPages';
+import type { PageGroup } from '../data/publicPages';
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   ChevronDown, 
@@ -14,12 +17,13 @@ import { SolutionsMegaMenu } from './mega-menus/SolutionsMegaMenu';
 import { LearnMegaMenu } from './mega-menus/LearnMegaMenu';
 
 interface NavbarProps {
+  currentGroup?: PageGroup;
   onOpenDemoModal: (productName?: string) => void;
 }
 
 type ActiveDropdown = 'product' | 'solutions' | 'learn' | null;
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal, currentGroup }) => {
   const [activeDropdown, setActiveDropdown] = useState<ActiveDropdown>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileExpandedSection, setMobileExpandedSection] = useState<string | null>(null);
@@ -61,6 +65,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
   return (
     <header 
       ref={navContainerRef}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape') return;
+        if (isMobileMenuOpen) {
+          setIsMobileMenuOpen(false);
+          navContainerRef.current?.querySelector<HTMLButtonElement>('[aria-label="Toggle navigation menu"]')?.focus();
+        } else if (activeDropdown) {
+          navContainerRef.current?.querySelector<HTMLButtonElement>('nav button[aria-expanded="true"]')?.focus();
+          closeDropdown();
+        }
+      }}
       className="navbar-header fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#E5E7EB] shadow-[0_1px_3px_0_rgba(23,25,35,0.04)] h-[80px] flex items-center"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full h-[80px]">
@@ -72,12 +86,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
             <a 
               href="#home" 
               className="flex items-center shrink-0 group py-1"
-              title="SoftStreak - Essential Software for Every Business"
+              title="SoftStreak"
               onClick={closeDropdown}
             >
               <img
-                src="/softstreak-logo.png"
-                alt="SoftStreak - Essential Software for Every Business"
+                src="/softstreak-logo-transparent.png"
+                alt="SoftStreak"
                 className="navbar-logo-img w-[145px] max-w-[145px] h-auto object-contain transition-transform duration-150 group-hover:opacity-95"
               />
             </a>
@@ -93,9 +107,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
               >
                 <button
                   type="button"
-                  onClick={() => handleToggleClick('product')}
+                  onClick={(event) => {
+                    if (event.detail === 0) handleToggleClick('product');
+                    else handleMouseEnter('product');
+                  }}
                   className={`navbar-nav-item inline-flex items-center gap-1.5 text-[18px] font-[500] tracking-normal transition-colors duration-150 py-2 ${
-                    activeDropdown === 'product'
+                    (activeDropdown === 'product' || currentGroup === 'Product')
                       ? 'active text-[#E52430]'
                       : 'text-[#171923] hover:text-[#E52430]'
                   }`}
@@ -108,13 +125,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
                 {/* Product Mega Menu Dropdown */}
                 {activeDropdown === 'product' && (
                   <div 
-                    className="absolute top-[80px] left-0 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                    className="fixed top-[80px] left-1/2 -translate-x-1/2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                     onMouseEnter={() => handleMouseEnter('product')}
                     onMouseLeave={handleMouseLeave}
                   >
                     <ProductMegaMenu 
                       onItemClick={closeDropdown}
-                      onOpenDemo={(item) => onOpenDemoModal(item)}
                     />
                   </div>
                 )}
@@ -128,9 +144,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
               >
                 <button
                   type="button"
-                  onClick={() => handleToggleClick('solutions')}
+                  onClick={(event) => {
+                    if (event.detail === 0) handleToggleClick('solutions');
+                    else handleMouseEnter('solutions');
+                  }}
                   className={`navbar-nav-item inline-flex items-center gap-1.5 text-[18px] font-[500] tracking-normal transition-colors duration-150 py-2 ${
-                    activeDropdown === 'solutions'
+                    (activeDropdown === 'solutions' || currentGroup === 'Solutions')
                       ? 'active text-[#E52430]'
                       : 'text-[#171923] hover:text-[#E52430]'
                   }`}
@@ -143,13 +162,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
                 {/* Solutions Mega Menu Dropdown */}
                 {activeDropdown === 'solutions' && (
                   <div 
-                    className="absolute top-[80px] -left-20 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                    className="fixed top-[80px] left-1/2 -translate-x-1/2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                     onMouseEnter={() => handleMouseEnter('solutions')}
                     onMouseLeave={handleMouseLeave}
                   >
                     <SolutionsMegaMenu 
                       onItemClick={closeDropdown}
-                      onOpenDemo={(item) => onOpenDemoModal(item)}
                     />
                   </div>
                 )}
@@ -163,9 +181,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
               >
                 <button
                   type="button"
-                  onClick={() => handleToggleClick('learn')}
+                  onClick={(event) => {
+                    if (event.detail === 0) handleToggleClick('learn');
+                    else handleMouseEnter('learn');
+                  }}
                   className={`navbar-nav-item inline-flex items-center gap-1.5 text-[18px] font-[500] tracking-normal transition-colors duration-150 py-2 ${
-                    activeDropdown === 'learn'
+                    (activeDropdown === 'learn' || currentGroup === 'Learn')
                       ? 'active text-[#E52430]'
                       : 'text-[#171923] hover:text-[#E52430]'
                   }`}
@@ -178,13 +199,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
                 {/* Learn Mega Menu Dropdown */}
                 {activeDropdown === 'learn' && (
                   <div 
-                    className="absolute top-[80px] -left-48 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                    className="fixed top-[80px] left-1/2 -translate-x-1/2 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                     onMouseEnter={() => handleMouseEnter('learn')}
                     onMouseLeave={handleMouseLeave}
                   >
                     <LearnMegaMenu 
                       onItemClick={closeDropdown}
-                      onOpenDemo={(item) => onOpenDemoModal(item)}
                     />
                   </div>
                 )}
@@ -250,6 +270,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
             <div className="border-b border-slate-100 pb-2">
               <button
                 onClick={() => setMobileExpandedSection(mobileExpandedSection === 'product' ? null : 'product')}
+                aria-expanded={mobileExpandedSection === 'product'}
                 className="w-full flex items-center justify-between py-2.5 text-base font-bold text-[#171923]"
               >
                 <div className="flex items-center gap-2">
@@ -259,18 +280,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
                 <ChevronDown className={`w-4 h-4 transition-transform ${mobileExpandedSection === 'product' ? 'rotate-180 text-[#E52430]' : 'text-slate-400'}`} />
               </button>
               {mobileExpandedSection === 'product' && (
-                <div className="pl-6 pt-2 pb-3 space-y-2 text-sm text-[#626773]">
-                  <div className="font-bold text-xs uppercase text-slate-400">Core CRM</div>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Pipelines – Track deals through every stage</a>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">AI – Power your workflow with AI</a>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Contacts – Shared contact database</a>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Task Management – Know what to do next</a>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Automation – Automate CRM drudgery</a>
-                  
-                  <div className="font-bold text-xs uppercase text-slate-400 pt-2">Email Tools</div>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Email Tracking & Sharing</a>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Mail Merge & Snippets</a>
-                </div>
+                <MobileMenuLinks group="Product" onNavigate={() => setIsMobileMenuOpen(false)} />
               )}
             </div>
 
@@ -278,6 +288,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
             <div className="border-b border-slate-100 pb-2">
               <button
                 onClick={() => setMobileExpandedSection(mobileExpandedSection === 'solutions' ? null : 'solutions')}
+                aria-expanded={mobileExpandedSection === 'solutions'}
                 className="w-full flex items-center justify-between py-2.5 text-base font-bold text-[#171923]"
               >
                 <div className="flex items-center gap-2">
@@ -287,16 +298,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
                 <ChevronDown className={`w-4 h-4 transition-transform ${mobileExpandedSection === 'solutions' ? 'rotate-180 text-[#E52430]' : 'text-slate-400'}`} />
               </button>
               {mobileExpandedSection === 'solutions' && (
-                <div className="pl-6 pt-2 pb-3 space-y-2 text-sm text-[#626773]">
-                  <div className="font-bold text-xs uppercase text-slate-400">Industries</div>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Small Business & Startups</a>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Venture Capital & Funding</a>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Real Estate & Travel Agencies</a>
-                  
-                  <div className="font-bold text-xs uppercase text-slate-400 pt-2">Teams</div>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Sales, Support & Hiring</a>
-                  <a href="#products" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Product & Business Development</a>
-                </div>
+                <MobileMenuLinks group="Solutions" onNavigate={() => setIsMobileMenuOpen(false)} />
               )}
             </div>
 
@@ -304,6 +306,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
             <div className="border-b border-slate-100 pb-2">
               <button
                 onClick={() => setMobileExpandedSection(mobileExpandedSection === 'learn' ? null : 'learn')}
+                aria-expanded={mobileExpandedSection === 'learn'}
                 className="w-full flex items-center justify-between py-2.5 text-base font-bold text-[#171923]"
               >
                 <div className="flex items-center gap-2">
@@ -313,11 +316,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
                 <ChevronDown className={`w-4 h-4 transition-transform ${mobileExpandedSection === 'learn' ? 'rotate-180 text-[#E52430]' : 'text-slate-400'}`} />
               </button>
               {mobileExpandedSection === 'learn' && (
-                <div className="pl-6 pt-2 pb-3 space-y-2 text-sm text-[#626773]">
-                  <a href="#why-us" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">SoftStreak University</a>
-                  <a href="#why-us" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Live Classes & CRM Setup</a>
-                  <a href="#why-us" onClick={() => setIsMobileMenuOpen(false)} className="block py-1 hover:text-[#E52430]">Knowledge Base & API Docs</a>
-                </div>
+                <MobileMenuLinks group="Learn" onNavigate={() => setIsMobileMenuOpen(false)} />
               )}
             </div>
 
@@ -361,3 +360,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDemoModal }) => {
     </header>
   );
 };
+
+function MobileMenuLinks({ group, onNavigate }: { group: PageGroup; onNavigate: () => void }) {
+  const links = publicPages.filter((page) => page.group === group && page.category !== 'Articles');
+  const categories = [...new Set(links.map((page) => page.category))];
+
+  return (
+    <div className="space-y-3 pb-3 pl-6 pt-2 text-sm text-[#626773]">
+      {group === 'Solutions' && (
+        <a href="/who-we-serve" aria-current={isCurrentPage('/who-we-serve') ? 'page' : undefined} onClick={onNavigate}
+          className="block py-1 hover:text-[#E52430] aria-[current=page]:font-bold aria-[current=page]:text-[#E52430]">Who We Serve</a>
+      )}
+      {categories.map((category) => (
+        <div key={category}>
+          <p className="mb-1 text-xs font-bold uppercase text-slate-500">{category}</p>
+          {links.filter((page) => page.category === category).map((page) => (
+            <a href={page.path} key={page.path} aria-current={isCurrentPage(page.path) ? 'page' : undefined} onClick={onNavigate}
+              className="block py-1 hover:text-[#E52430] aria-[current=page]:font-bold aria-[current=page]:text-[#E52430]">{page.title}</a>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}

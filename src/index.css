@@ -80,11 +80,67 @@
   background-color: #FFFFFF;
 }
 
-/* Subtle light dot grid */
-.bg-light-pattern {
-  background-color: #F7F7F8;
-  background-image: radial-gradient(#E5E7EB 1px, transparent 1px);
-  background-size: 24px 24px;
+.clean-input.demo-booking-field {
+  background-color: rgb(243 244 246 / 45%);
+  border-color: rgb(148 163 184 / 28%);
+}
+
+.clean-input.demo-booking-field::placeholder {
+  color: #9299a6;
+  opacity: 1;
+}
+
+.clean-input.demo-booking-field:focus {
+  border-color: rgb(229 36 48 / 50%);
+  box-shadow: none;
+}
+
+select.demo-booking-field {
+  appearance: none;
+  padding-right: 1.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5' stroke='%239299a6' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+}
+
+.site-grid-background {
+  --site-grid-line: rgb(229 231 235 / 35%);
+  isolation: isolate;
+  position: relative;
+  background-color: #FFFFFF;
+}
+
+/* One document-aligned grid sits between the page surfaces and their content. */
+.site-grid-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--site-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--site-grid-line) 1px, transparent 1px);
+  background-position: left top;
+  background-size: 32px 32px;
+}
+
+.hero-grid-fade {
+  background-image: radial-gradient(ellipse at center, rgb(255 255 255 / 90%) 18%, rgb(255 255 255 / 55%) 48%, transparent 78%);
+}
+
+.site-grid-footer {
+  position: relative;
+  background-color: rgb(23 25 35 / 82%);
+}
+
+/* The charcoal base and translucent top surface keep the shared grid soft. */
+.site-grid-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: #171923;
 }
 
 /* Button animations */

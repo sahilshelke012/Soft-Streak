@@ -190,7 +190,7 @@ export const companyValues = [
     icon: 'Zap'
   },
   {
-    title: 'Offered Under Tavreville',
+    title: 'Tavreville Backing',
     description: 'Backed by the stability, governance, and technology standards of Tavreville, ensuring dependable operational continuity and reliable updates.',
     icon: 'ShieldCheck'
   },

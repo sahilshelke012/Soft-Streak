@@ -65,9 +65,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-200/70 text-[#171923]">
                   {product.deploymentTime}
                 </span>
-                <span className="text-xs text-slate-500 font-medium">
-                  Offered under {siteConfig.parentCompany}
-                </span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#171923]">
                 {product.name}

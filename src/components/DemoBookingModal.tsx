@@ -6,12 +6,14 @@ interface DemoBookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   preselectedProduct?: string;
+  enquiryTitle?: string;
 }
 
 export const DemoBookingModal: React.FC<DemoBookingModalProps> = ({
   isOpen,
   onClose,
   preselectedProduct,
+  enquiryTitle,
 }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -30,7 +32,7 @@ export const DemoBookingModal: React.FC<DemoBookingModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div 
         className="fixed inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
@@ -38,7 +40,7 @@ export const DemoBookingModal: React.FC<DemoBookingModalProps> = ({
       />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-2xl z-10 overflow-hidden my-6 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-2xl z-10 overflow-hidden my-auto animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 z-20 p-2 rounded-xl bg-white text-slate-500 hover:text-[#171923] border border-slate-200 hover:border-slate-300 transition-colors shadow-soft-sm"
@@ -49,6 +51,7 @@ export const DemoBookingModal: React.FC<DemoBookingModalProps> = ({
 
         <DemoBookingSection
           preselectedProduct={preselectedProduct}
+          enquiryTitle={enquiryTitle}
           isModal={true}
           onSuccess={() => {}}
         />

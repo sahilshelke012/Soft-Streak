@@ -12,7 +12,7 @@ export const FAQSection: React.FC = () => {
     },
     {
       question: `What is the relationship between SoftStreak and ${siteConfig.parentCompany}?`,
-      answer: `SoftStreak (Software Street) is an official venture and product ecosystem offered under ${siteConfig.parentCompany}. All software architectures, deployment standards, and customer agreements operate under the backing and governance of Tavreville.`
+      answer: `SoftStreak (Software Street) is an official venture and product ecosystem from ${siteConfig.parentCompany}. All software architectures, deployment standards, and customer agreements operate under the backing and governance of Tavreville.`
     },
     {
       question: 'Can the software be configured to match our exact company processes?',
@@ -33,7 +33,7 @@ export const FAQSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 relative bg-[#F7F8FA]">
+    <section className="py-20 relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

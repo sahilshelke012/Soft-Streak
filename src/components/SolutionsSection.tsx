@@ -47,7 +47,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onOpenDemo }
   const currentList = activeTab === 'industries' ? industries : teams;
 
   return (
-    <section id="solutions" className="py-20 relative bg-white border-b border-[#E5E7EB]">
+    <section id="solutions" className="py-20 relative border-b border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

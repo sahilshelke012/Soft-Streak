@@ -1,4 +1,6 @@
+import { isCurrentPage } from '../../data/currentPage';
 import React from 'react';
+import { slugify } from '../../data/publicPages';
 import { 
   Building2, 
   Rocket, 
@@ -19,10 +21,9 @@ import {
 
 interface SolutionsMegaMenuProps {
   onItemClick: () => void;
-  onOpenDemo: (solutionName?: string) => void;
 }
 
-export const SolutionsMegaMenu: React.FC<SolutionsMegaMenuProps> = ({ onItemClick, onOpenDemo }) => {
+export const SolutionsMegaMenu: React.FC<SolutionsMegaMenuProps> = ({ onItemClick }) => {
   const industries = [
     { title: 'Small Business', description: 'Manage clients and projects.', icon: Building2 },
     { title: 'Startups', description: 'Track growth and investors.', icon: Rocket },
@@ -44,7 +45,16 @@ export const SolutionsMegaMenu: React.FC<SolutionsMegaMenuProps> = ({ onItemClic
   ];
 
   return (
-    <div className="w-[820px] bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_20px_50px_rgba(23,25,35,0.12)] overflow-hidden p-6 animate-in fade-in zoom-in-95 duration-150">
+    <div className="w-[820px] bg-white rounded-2xl border border-[#E5E7EB] shadow-[0_20px_50px_rgba(23,25,35,0.12)] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto p-6 animate-in fade-in zoom-in-95 duration-150">
+      <a
+        href="/who-we-serve"
+        aria-current={isCurrentPage('/who-we-serve') ? 'page' : undefined}
+        onClick={onItemClick}
+        className="mb-4 inline-block px-3 text-sm font-bold text-[#E52430] hover:underline"
+      >
+        Who We Serve
+      </a>
+
       <div className="grid grid-cols-2 gap-8">
         
         {/* Section 1 – Industries */}
@@ -59,12 +69,9 @@ export const SolutionsMegaMenu: React.FC<SolutionsMegaMenuProps> = ({ onItemClic
               return (
                 <a
                   key={item.title}
-                  href="#products"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onItemClick();
-                    onOpenDemo(`Industry: ${item.title}`);
-                  }}
+                  href={'/solutions/' + slugify(item.title)}
+                  aria-current={isCurrentPage('/solutions/' + slugify(item.title)) ? 'page' : undefined}
+                  onClick={onItemClick}
                   className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-all duration-150 group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-red-50 text-[#E52430] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#E52430] group-hover:text-white transition-colors duration-150">
@@ -96,12 +103,9 @@ export const SolutionsMegaMenu: React.FC<SolutionsMegaMenuProps> = ({ onItemClic
               return (
                 <a
                   key={item.title}
-                  href="#products"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onItemClick();
-                    onOpenDemo(`Team Solution: ${item.title}`);
-                  }}
+                  href={'/solutions/' + slugify(item.title)}
+                  aria-current={isCurrentPage('/solutions/' + slugify(item.title)) ? 'page' : undefined}
+                  onClick={onItemClick}
                   className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-all duration-150 group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#171923] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#E52430] group-hover:text-white transition-colors duration-150">
@@ -129,16 +133,15 @@ export const SolutionsMegaMenu: React.FC<SolutionsMegaMenuProps> = ({ onItemClic
           <span className="text-xs font-bold text-[#171923]">Need a customized company solution?</span>
           <span className="text-xs text-slate-500">We configure workflows for any industry under Tavreville.</span>
         </div>
-        <button
-          onClick={() => {
-            onItemClick();
-            onOpenDemo('Custom Industry Solution');
-          }}
+        <a
+          href="/solutions/team-consultation"
+          aria-current={isCurrentPage('/solutions/team-consultation') ? 'page' : undefined}
+          onClick={onItemClick}
           className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E52430] hover:underline"
         >
           <span>Schedule Team Consultation</span>
           <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        </a>
       </div>
     </div>
   );

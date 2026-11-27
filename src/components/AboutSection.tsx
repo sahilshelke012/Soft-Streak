@@ -8,7 +8,7 @@ interface AboutSectionProps {
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenDemoModal }) => {
   return (
-    <section id="about" className="py-20 relative bg-white border-t border-b border-[#EEF0F3]">
+    <section id="about" className="py-20 relative border-t border-b border-[#EEF0F3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -23,7 +23,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenDemoModal }) =
           </h2>
 
           <p className="mt-3.5 text-base sm:text-lg text-[#252832]">
-            Known as the "Software Street," SoftStreak is a specialized business software venture offered under{' '}
+            Known as the "Software Street," SoftStreak is a specialized business software venture from{' '}
             <strong className="text-[#171923] font-bold">{siteConfig.parentCompany}</strong>.
           </p>
         </div>
@@ -118,9 +118,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenDemoModal }) =
                   </span>
                   <span className="font-extrabold text-[#171923] text-sm">
                     SoftStreak (Software Street)
-                  </span>
-                  <span className="block text-[11px] text-[#E52430] font-semibold mt-0.5">
-                    Essential Software for Every Business
                   </span>
                 </div>
 
